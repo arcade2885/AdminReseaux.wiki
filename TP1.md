@@ -1,6 +1,6 @@
 TP1 wiki
 
-proxmox :
+proxmox 
 user: stu13
 passwd : arcade2885!
 
