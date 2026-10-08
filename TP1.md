@@ -34,6 +34,18 @@ setup le hyp promox
 <img width="745" height="342" alt="Screenshot 2026-10-08 152716" src="https://github.com/user-attachments/assets/c66def84-7c5d-45d1-b0ea-15f867619aaa" />
 
 
+VMS
+
+<img width="987" height="540" alt="Screenshot 2026-10-08 161242" src="https://github.com/user-attachments/assets/9ee8db75-63de-4580-a74b-28641cad09f7" />
+<img width="1305" height="70" alt="Screenshot 2026-10-08 161302" src="https://github.com/user-attachments/assets/9eabced7-2706-4402-a4ba-b8b7bb7b072c" />
+<img width="745" height="236" alt="Screenshot 2026-10-08 161450" src="https://github.com/user-attachments/assets/7aae7636-32b8-45f3-bcbd-c5952ec7aa78" />
+<img width="988" height="151" alt="Screenshot 2026-10-08 161840" src="https://github.com/user-attachments/assets/8da8a36b-c278-46c5-8538-1c80afd97c2c" />
+
+fail
+looked for new link:
+https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.7.0-amd64-netinst.iso
+<img width="737" height="227" alt="Screenshot 2026-10-08 161824" src="https://github.com/user-attachments/assets/45247855-7e45-41d2-b4e9-5887aaa31c61" />
+<img width="1328" height="52" alt="Screenshot 2026-10-08 161830" src="https://github.com/user-attachments/assets/3478cb93-0266-4545-b1b5-652a69b0f2fc" />
 
 
 
