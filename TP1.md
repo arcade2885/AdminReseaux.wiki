@@ -47,6 +47,19 @@ https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/debian-13.7.0-amd64-ne
 <img width="737" height="227" alt="Screenshot 2026-10-08 161824" src="https://github.com/user-attachments/assets/45247855-7e45-41d2-b4e9-5887aaa31c61" />
 <img width="1328" height="52" alt="Screenshot 2026-10-08 161830" src="https://github.com/user-attachments/assets/3478cb93-0266-4545-b1b5-652a69b0f2fc" />
 
+networks 
+<img width="1231" height="35" alt="Screenshot 2026-10-08 162524" src="https://github.com/user-attachments/assets/acc5587e-57e6-4852-84a5-535725cd3f69" />
+
+<img width="487" height="191" alt="image" src="https://github.com/user-attachments/assets/bf58aec0-cf01-463a-b1b9-3c0056a739fb" />
+
+<img width="1170" height="30" alt="image" src="https://github.com/user-attachments/assets/60f8e8bf-aafc-438f-a905-c1a7d2d8e82b" />
+
+vm deployment :
+
+<img width="932" height="210" alt="image" src="https://github.com/user-attachments/assets/cf610363-04ba-4d8e-ae65-3d01df543912" />
+<img width="747" height="245" alt="image" src="https://github.com/user-attachments/assets/a9580cc2-0e8b-470e-a221-f4941955476f" />
+<img width="935" height="167" alt="image" src="https://github.com/user-attachments/assets/8f5f643a-52bf-4147-a800-b5dbeaf8d5f3" />
+<img width="742" height="446" alt="image" src="https://github.com/user-attachments/assets/940aa557-5002-4fb8-a819-09b5a081afa7" />
 
 
 
