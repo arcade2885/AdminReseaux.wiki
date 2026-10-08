@@ -21,3 +21,20 @@ passwd: pfsense
 
 <img width="1173" height="512" alt="Screenshot 2026-10-02 102742" src="https://github.com/user-attachments/assets/abe56b24-bed5-450b-ae16-e9517316952f" />
 
+
+setup le hyp promox
+
+<img width="648" height="128" alt="Screenshot 2026-10-08 142216" src="https://github.com/user-attachments/assets/f82f80bf-a82d-4469-8b00-2f25c731bd57" />
+<img width="285" height="42" alt="Screenshot 2026-10-08 142356" src="https://github.com/user-attachments/assets/8d0424fe-ff19-45f2-b311-120c1deb0cde" />
+<img width="248" height="102" alt="Screenshot 2026-10-08 142434" src="https://github.com/user-attachments/assets/69823bbd-28fb-44fe-9758-08089f389bbf" />
+<img width="351" height="187" alt="Screenshot 2026-10-08 142735" src="https://github.com/user-attachments/assets/7752675f-f915-425c-bb88-e23aeeacef2d" />
+<img width="577" height="351" alt="Screenshot 2026-10-08 142752" src="https://github.com/user-attachments/assets/4c286673-95c3-4291-af64-6f608a71edd5" />
+<img width="373" height="261" alt="Screenshot 2026-10-08 143236" src="https://github.com/user-attachments/assets/68bb6a77-51fc-4730-92bb-a4e1ead8f6b5" />
+<img width="745" height="342" alt="Screenshot 2026-10-08 152716" src="https://github.com/user-attachments/assets/08e88ad4-59ca-45df-a2b4-90c8276026a7" />
+<img width="745" height="342" alt="Screenshot 2026-10-08 152716" src="https://github.com/user-attachments/assets/c66def84-7c5d-45d1-b0ea-15f867619aaa" />
+
+
+
+
+
+
