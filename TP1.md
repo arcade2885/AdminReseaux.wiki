@@ -1,12 +1,7 @@
-TP1 wiki
+# TP1 wiki
 
-proxmox 
-user: stu13
-passwd : arcade2885!
-
-pfsense
-user: admin
-passwd: pfsense
+### Réaliser par Baptiste et Rayan
+### groupe 13
 
 <img width="640" height="491" alt="image" src="https://github.com/user-attachments/assets/8e077ffa-29e8-4e20-88e4-59ac50eda751" />
 <img width="409" height="307" alt="IMG_20260928_152413" src="https://github.com/user-attachments/assets/26395d79-753d-424c-acc4-f8fe24a0f1dd" />
