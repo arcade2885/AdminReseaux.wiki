@@ -16,6 +16,7 @@
 
 <img width="1173" height="512" alt="Screenshot 2026-10-02 102742" src="https://github.com/user-attachments/assets/abe56b24-bed5-450b-ae16-e9517316952f" />
 
+<img width="1072" height="326" alt="image" src="https://github.com/user-attachments/assets/f4ba9eff-8f8c-4f53-a323-9005bb3896a2" />
 
 setup le hyp promox
 
