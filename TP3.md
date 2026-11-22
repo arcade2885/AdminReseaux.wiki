@@ -86,8 +86,14 @@ The Proxmox VM list labels VM 103 as `WIN-SERV`, while the guest's Server Manage
 
 ![Windows guest local server status](https://raw.githubusercontent.com/arcade2885/admin/main/image/tp3/image8.png)
 
+## Group Policy setup
+
+The `Students RDP Access` GPO has a Local Users and Groups preference configured with the action **Update** for the local **Remote Desktop Users** group. The `GROUP13\students` domain group was added as a member. This adds the domain group without replacing other local group members.
+
+The screenshot confirms the preference item exists, but does not show its member list or where the GPO is linked. Verify that it is linked to the custom `Computers` OU, that Remote Desktop and its firewall rules are enabled, and that the client applies the policy. The password complexity and NTP policies also remain to be verified.
+
 Remaining checks:
 
 1. Verify the client's DNS server is `10.13.0.10`, then join it to `group13.lab` and move its computer object into the custom `Computers` OU.
 2. Sign in to the client with the new domain user and confirm it is a member of `Students`.
-3. Configure and verify the required GPOs for password complexity, NTP, and RDP access for `Students`.
+3. Finish and verify the password complexity and NTP GPOs, then run `gpupdate /force` and `gpresult /r` on the client to confirm the RDP GPO applies.
