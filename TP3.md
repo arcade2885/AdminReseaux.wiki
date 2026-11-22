@@ -50,7 +50,7 @@ The Windows Server network adapter was configured manually with:
 
 The Active Directory Domain Services promotion wizard was configured to create the new forest `group13.lab`. The DNS delegation warning was expected because no parent DNS zone exists for this standalone lab forest, and the prerequisite checks passed.
 
-Required server roles for the lab are **Active Directory Domain Services**, **DNS Server**, **DHCP Server**, and **File Server**. After promotion and restart, verify DNS and AD DS before joining the client.
+Required server roles for the lab are **Active Directory Domain Services**, **DNS Server**, **DHCP Server**, and **File Server**. The client later joined the `group13.lab` domain.
 
 The VirtIO guest driver installer was running during setup; complete the installation and restart the VM if prompted.
 
@@ -58,9 +58,16 @@ The VirtIO guest driver installer was running during setup; complete the install
 
 ## Active Directory objects
 
-The ADUC screenshot shows the `Students` security group under an OU named `group13`. The lab requires custom OUs named `users`, `Groups`, and `Computers` at the domain root. Create those OUs, move `Students` into `Groups`, create the domain user in `users`, and add that user to `Students`.
+The `students` group is a Global Security group in the `Groups` OU. Its pre-Windows 2000 name is `students`, and its distinguished name is `CN=students,OU=Groups,DC=group13,DC=lab`.
 
-![ADUC showing the Students group](https://raw.githubusercontent.com/arcade2885/admin/main/image/tp3/image6.png)
+The client successfully joined `group13.lab`. Its computer object is named `CLIENT01`, with DNS name `Client01.group13.lab`.
+
+![Successful domain join](https://raw.githubusercontent.com/arcade2885/admin/main/image/tp3/image9.png)
+![CLIENT01 computer object properties](https://raw.githubusercontent.com/arcade2885/admin/main/image/tp3/image10.png)
+
+The Group Policy Management view shows custom OUs named `Groups`, `user`, and `Computer`. The lab specifies `Groups`, `users`, and `Computers`; rename the singular OUs if exact names are required, and ensure the client object is placed in the custom Computers OU rather than the built-in container.
+
+![Domain and OU tree in Group Policy Management](https://raw.githubusercontent.com/arcade2885/admin/main/image/tp3/image11.png)
 
 ## DHCP configuration
 
@@ -78,22 +85,37 @@ The client received `10.13.1.100/24` with gateway `10.13.1.254`. A ping to the D
 
 ## Firewall and remaining verification
 
-A pass rule was visible on `CLIENTNET`; the screenshot showed protocol `IPv4 TCP`, with any source and destination. Confirm the rules also permit the UDP and other traffic needed for Active Directory before joining the domain.
+A pass rule was visible on `CLIENTNET`; the screenshot showed protocol `IPv4 TCP`, with any source and destination. Confirm the rules also permit the UDP and other traffic needed for Active Directory and RDP.
 
 ![CLIENTNET firewall rule](https://raw.githubusercontent.com/arcade2885/admin/main/image/tp3/image4.png)
 
-The Proxmox VM list labels VM 103 as `WIN-SERV`, while the guest's Server Manager identifies it as `Client01` in `WORKGROUP`, with a DHCP-assigned address and Remote Desktop disabled. Confirm this is the intended client VM before proceeding.
+An earlier screenshot labels VM 103 as `WIN-SERV` in Proxmox, while the guest's Server Manager identifies it as `Client01` in `WORKGROUP`, with a DHCP-assigned address and Remote Desktop disabled. The later domain-join confirmation shows that the client joined `group13.lab`; recheck RDP after the GPO is applied.
 
 ![Windows guest local server status](https://raw.githubusercontent.com/arcade2885/admin/main/image/tp3/image8.png)
 
 ## Group Policy setup
 
-The `Students RDP Access` GPO has a Local Users and Groups preference configured with the action **Update** for the local **Remote Desktop Users** group. The `GROUP13\students` domain group was added as a member. This adds the domain group without replacing other local group members.
+The **Domain Password Policy** GPO has **Password must meet complexity requirements** enabled. Other password policy settings shown in the editor are not configured.
 
-The screenshot confirms the preference item exists, but does not show its member list or where the GPO is linked. Verify that it is linked to the custom `Computers` OU, that Remote Desktop and its firewall rules are enabled, and that the client applies the policy. The password complexity and NTP policies also remain to be verified.
+![Password complexity policy](https://raw.githubusercontent.com/arcade2885/admin/main/image/tp3/image12.png)
+
+The Windows Time policy editor shows **Configure Windows NTP Client** and **Enable Windows NTP Client** enabled. The screenshot does not show the configured NTP server or client type; verify those values and the GPO's link to the Domain Controllers OU.
+
+![Windows NTP client policy settings](https://raw.githubusercontent.com/arcade2885/admin/main/image/tp3/image13.png)
+
+The **Students RDP Access** GPO has **Allow users to connect remotely by using Remote Desktop Services** enabled.
+
+![Remote Desktop policy setting](https://raw.githubusercontent.com/arcade2885/admin/main/image/tp3/image14.png)
+
+Its Local Users and Groups preference uses the **Update** action for the local **Remote Desktop Users** group, with `GROUP13\students` added as a member. This adds the domain group without replacing other local group members.
+
+![Remote Desktop Users group preference](https://raw.githubusercontent.com/arcade2885/admin/main/image/tp3/image15.png)
+
+Verify that **Students RDP Access** is linked to the custom `Computers` OU, that the inbound Remote Desktop firewall rules are enabled, and that the client applies the policy. Confirm that the domain user is a member of `students` before testing RDP.
 
 Remaining checks:
 
-1. Verify the client's DNS server is `10.13.0.10`, then join it to `group13.lab` and move its computer object into the custom `Computers` OU.
-2. Sign in to the client with the new domain user and confirm it is a member of `Students`.
-3. Finish and verify the password complexity and NTP GPOs, then run `gpupdate /force` and `gpresult /r` on the client to confirm the RDP GPO applies.
+1. Verify the client's DNS server is `10.13.0.10` and move its computer object into the custom `Computers` OU.
+2. Confirm the domain user is a member of `students` and test a domain sign-in.
+3. Verify the NTP server/type values and the GPO links, then run `gpupdate /force` and `gpresult /r` on the client.
+4. Confirm the Remote Desktop firewall rule is enabled and test an RDP sign-in with a `students` group member.
