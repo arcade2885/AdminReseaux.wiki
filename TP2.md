@@ -1,6 +1,7 @@
 Tp 2 – Clustering et SAN  
-**Group ID:** 13  
-**Date:** November 7, 2026  
+
+Authors: Baptiste and Rayan  
+Group: 13
 
 
 ## 1. Infrastructure & Network Topology
