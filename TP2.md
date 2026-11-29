@@ -1,4 +1,4 @@
-Tp 2 – Clustering et SAN  
+# Tp 2 – Clustering et SAN  
 
 Authors: Baptiste and Rayan  
 Group: 13
