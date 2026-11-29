@@ -1,5 +1,8 @@
 # Procedure: Transfer FSMO Roles Between Domain Controllers
 
+Authors: Baptiste and Rayan  
+Group: 13
+
 ## Purpose and scope
 
 Use this procedure for a planned transfer of one or more Flexible Single Master Operations (FSMO) roles from a current role holder to another domain controller. A transfer is performed while the current role holder is online and healthy. It is not the same as seizing a role after a permanent server failure.
