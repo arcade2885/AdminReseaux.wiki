@@ -1,5 +1,8 @@
 # TP4 - Active Directory FSMO
 
+Authors: Baptiste and Rayan
+Group: 13
+
 ## Objective
 
 This lab investigates the five Flexible Single Master Operations (FSMO) roles in the `group13.lab` forest. The exercises require a second domain controller so the domain can still be managed while one server is offline. The lab also requires two domains in the forest for the cross-domain object-move exercise.
