@@ -1,6 +1,6 @@
 # TP4 - Active Directory FSMO
 
-Authors: Baptiste and Rayan
+Authors: Baptiste and Rayan  
 Group: 13
 
 ## Objective
