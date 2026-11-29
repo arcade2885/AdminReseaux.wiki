@@ -1,6 +1,8 @@
 Welcome to the AdminReseaux wiki!
 
 
-Get-NetFirewallRule -PolicyStore ActiveStore -Direction Inbound |
-  Where-Object { $_.DisplayName -match 'Active Directory|RPC' } |
-  Format-Table DisplayName,Enabled,Profile,Action -AutoSize
+Get-NetFirewallRule -DisplayName 'Active Directory Domain Controller (RPC)' |
+  Get-NetFirewallAddressFilter | Format-List
+
+Get-NetFirewallRule -DisplayName 'Active Directory Domain Controller (RPC)' |
+  Get-NetFirewallPortFilter | Format-List
