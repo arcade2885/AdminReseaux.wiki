@@ -1,5 +1,8 @@
 # TP3 - Active Directory Lab Report
 
+Authors: Baptiste and Rayan  
+Group: 13
+
 ## VM subnets
 
 Based on the network setup documented in TP1 and [TP2](TP2.md), use the VLAN-aware VM bridge for the lab VMs. Place the Domain Controller and Windows client on separate VLANs and subnets:
