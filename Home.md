@@ -1,4 +1,6 @@
 Welcome to the AdminReseaux wiki!
-Get-ADDomainController -Filter * | Format-Table HostName, IPv4Address, IsGlobalCatalog
-repadmin /replsummary
-netdom query fsmo
+
+
+Get-NetFirewallRule -PolicyStore ActiveStore -Direction Inbound |
+  Where-Object { $_.DisplayName -match 'Active Directory|RPC' } |
+  Format-Table DisplayName,Enabled,Profile,Action -AutoSize
